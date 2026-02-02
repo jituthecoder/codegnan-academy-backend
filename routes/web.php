@@ -28,4 +28,8 @@ Route::prefix('admin')->middleware(['auth','role:admin'])->group(function () {
     // Tests (admin)
     Route::resource('tests', TestController::class)
         ->names('admin.tests');
+
+    // Bundles (admin)
+    Route::resource('bundles', \App\Http\Controllers\Admin\BundleController::class)
+        ->names('admin.bundles');
 });
